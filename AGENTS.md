@@ -54,16 +54,20 @@ e2e/seo.e2e-spec.ts      crawls every sitemap URL of a production build
    and to `.env.example`.
 7. **Placement.** A file sits where `structure.config.json` allows it; the route tree holds only
    Next route files. Vague names (`utils`, `helpers`) are refused.
-8. **One way per job.** Before adding a helper, component or constant, look for the one that exists;
+8. **Layers.** `lib`, `i18n`, `seo` and `content` never import `app` or `components`; components never
+   import routes; only `content/content.ts` picks the CMS adapter (dependency-cruiser, `lint:deps`).
+   Every env variable is in `src/lib/env.ts` and `.env.example` (`lint:env`). A lint disable always
+   carries `-- reason` (`lint:disable`).
+9. **One way per job.** Before adding a helper, component or constant, look for the one that exists;
    the Stop hook lists new surface so the reuse question is asked every time.
 
 ## Commands
 
-| Command         | What                                                                                                                                                                    |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`      | dev server                                                                                                                                                              |
-| `pnpm check`    | format, oxlint (type-aware), ast-grep, structure, spelling, dead code, duplicates, typecheck, unit tests with coverage, build                                           |
-| `pnpm test:seo` | builds, starts and crawls every sitemap URL: 200, one h1, title ≤ 70, description 50–160, self canonical, two-way hreflang, valid JSON-LD, image alt, no console errors |
+| Command         | What                                                                                                                                                                                                                           |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`      | dev server                                                                                                                                                                                                                     |
+| `pnpm check`    | format, oxlint (type-aware), justified disables, ast-grep, structure, env, spelling, dead code, duplicates, layers, typecheck, type-coverage 99%, gitleaks + shellcheck + actionlint + zizmor, unit tests with coverage, build |
+| `pnpm test:seo` | builds, starts and crawls every sitemap URL: 200, one h1, title ≤ 70, description 50–160, self canonical, two-way hreflang, valid JSON-LD, image alt, no console errors                                                        |
 
 Done = `pnpm check && pnpm test:seo` green.
 

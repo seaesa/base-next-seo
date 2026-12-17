@@ -17,8 +17,13 @@
     "typecheck": "next typegen && node node_modules/typescript-native/bin/tsc --noEmit",
     "test": "vitest run --coverage",
     "test:seo": "playwright test",
-    "check": "pnpm format:check && pnpm lint && pnpm lint:ast && pnpm lint:structure && pnpm lint:spell && pnpm lint:dead && pnpm lint:dup && pnpm typecheck && pnpm test && pnpm build",
-    "prepare": "lefthook install"
+    "check": "pnpm format:check && pnpm lint && pnpm lint:disable && pnpm lint:ast && pnpm lint:structure && pnpm lint:env && pnpm lint:spell && pnpm lint:dead && pnpm lint:dup && pnpm lint:deps && pnpm typecheck && pnpm lint:types && pnpm lint:repo && pnpm test && pnpm build",
+    "prepare": "lefthook install",
+    "lint:deps": "node tools/lint/deps-rules.mjs && depcruise src --config .dependency-cruiser.cjs",
+    "lint:env": "node tools/lint/env-check.mjs",
+    "lint:types": "type-coverage",
+    "lint:disable": "! git grep -nE '(oxlint|eslint)-disable(-next-line|-line)?[[:space:]]*(\\*/)?[[:space:]]*$' -- src e2e tools '*.ts' '*.mts'",
+    "lint:repo": "gitleaks git --no-banner --redact && shellcheck tools/agent/*.sh && actionlint && uvx zizmor@1.33.1 --offline --min-severity low .github"
   },
   "dependencies": {
     "feed": "^6.0.0",
@@ -46,6 +51,7 @@
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "5.1.2",
     "cspell": "10.6.0",
+    "dependency-cruiser": "18.9.0",
     "eslint-plugin-better-tailwindcss": "4.11.0",
     "eslint-plugin-check-file": "3.3.2",
     "eslint-plugin-i18next": "6.1.5",
@@ -59,6 +65,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "schema-dts": "^2.1.0",
     "tailwindcss": "4.3.3",
+    "type-coverage": "2.31.2",
     "typescript": "6.0.3",
     "typescript-native": "npm:typescript@7.0.2",
     "vitest": "5.1.2"
@@ -66,5 +73,15 @@
   "packageManager": "pnpm@12.16.1",
   "engines": {
     "node": ">=24"
+  },
+  "typeCoverage": {
+    "atLeast": 99,
+    "strict": true,
+    "ignoreCatch": true,
+    "ignoreFiles": [
+      "**/*.spec.ts",
+      "**/*.spec.tsx",
+      ".next/**"
+    ]
   }
 }

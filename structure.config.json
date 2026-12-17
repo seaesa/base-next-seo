@@ -77,7 +77,7 @@
       "why": "CI"
     },
     {
-      "files": "{package.json,pnpm-lock.yaml,pnpm-workspace.yaml,tsconfig.json,next.config.ts,next-env.d.ts,vitest.config.mts,vitest.server-only.ts,playwright.config.ts,commitlint.config.ts,sgconfig.yml,lefthook.yml,mise.toml,knip.json,cspell.json,structure.config.json,.oxlintrc.json,.oxfmtrc.json,.jscpd.json,.editorconfig,.gitignore,.npmrc,.env.example,AGENTS.md,CLAUDE.md,README.md}",
+      "files": "{package.json,pnpm-lock.yaml,pnpm-workspace.yaml,tsconfig.json,next.config.ts,next-env.d.ts,vitest.config.mts,vitest.server-only.ts,playwright.config.ts,commitlint.config.ts,sgconfig.yml,lefthook.yml,mise.toml,knip.json,cspell.json,structure.config.json,env.config.json,.dependency-cruiser.cjs,.oxlintrc.json,.oxfmtrc.json,.jscpd.json,.editorconfig,.gitignore,.npmrc,.env.example,AGENTS.md,CLAUDE.md,README.md}",
       "why": "root config and docs"
     },
     {

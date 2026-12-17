@@ -2,4 +2,7 @@
 [tools]
 node = "26"
 gitleaks = "8.30.1"
+shellcheck = "0.12.0"
+actionlint = "1.7.12"
+uv = "0.13.15" # runs zizmor (uvx)
 "github:suzuki-shunsuke/pinact" = "5.0.2" # pins GitHub Actions to commit SHAs (`pinact run`)
