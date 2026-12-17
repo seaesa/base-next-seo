@@ -22,7 +22,7 @@
     "lint:deps": "node tools/lint/deps-rules.mjs && depcruise src --config .dependency-cruiser.cjs",
     "lint:env": "node tools/lint/env-check.mjs",
     "lint:types": "type-coverage",
-    "lint:disable": "! git grep -nE '(oxlint|eslint)-disable(-next-line|-line)?[[:space:]]*(\\*/)?[[:space:]]*$' -- src e2e tools '*.ts' '*.mts'",
+    "lint:disable": "! git --no-pager grep -nE '(oxlint|eslint)-disable(-next-line|-line)?[[:space:]]*(\\*/)?[[:space:]]*$' -- src e2e tools '*.ts' '*.mts'",
     "lint:repo": "gitleaks git --no-banner --redact && shellcheck tools/agent/*.sh && actionlint && uvx zizmor@1.33.1 --offline --min-severity low .github"
   },
   "dependencies": {
