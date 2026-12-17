@@ -1,3 +1,6 @@
 allowBuilds:
-  sharp: false
+  '@ast-grep/cli': true
+  lefthook: true
+  # next/image optimises with sharp in production; without it LCP images ship unresized.
+  sharp: true
   unrs-resolver: false

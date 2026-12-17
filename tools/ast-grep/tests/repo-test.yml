@@ -1,0 +1,60 @@
+id: schema-no-z-any
+valid:
+  - 'const Body = z.object({ title: z.string() });'
+invalid:
+  - 'const Body = z.object({ meta: z.any() });'
+---
+id: test-no-sleep
+valid:
+  - 'await expect.poll(() => count).toBe(1);'
+invalid:
+  - 'await new Promise((r) => setTimeout(r, 100));'
+---
+id: route-no-use-client
+valid:
+  - 'export default function Page() { return <Posts />; }'
+invalid:
+  - "'use client';\nexport default function Page() { return null; }"
+---
+id: page-exports-metadata
+valid:
+  - 'export async function generateMetadata() { return {}; }\nexport default function Page() { return null; }'
+  - 'export const metadata = {};\nexport default function Page() { return null; }'
+invalid:
+  - 'export default function Page() { return null; }'
+---
+id: href-from-paths
+valid:
+  - '<Link href={paths.blog(locale)}>x</Link>'
+  - '<Link href="#main">x</Link>'
+  - "const image = '/images/logo.png';"
+invalid:
+  - '<Link href="/blog">x</Link>'
+  - '<Link href={`/blog/${slug}`}>x</Link>'
+  - "redirect('/blog');"
+---
+id: revalidate-tag-with-profile
+valid:
+  - "revalidateTag(tag, 'max');"
+invalid:
+  - 'revalidateTag(tag);'
+---
+id: image-fill-has-sizes
+valid:
+  - '<Image src={src} alt="" fill sizes="100vw" />'
+  - '<Image src={src} alt="" width={10} height={10} />'
+invalid:
+  - '<Image src={src} alt="" fill />'
+---
+id: no-await-in-optional-call
+valid:
+  - 'const result = await submit(); onDone?.(result);'
+invalid:
+  - 'onDone?.(await submit());'
+---
+id: format-through-helpers
+valid:
+  - 'formatDate(locale, value);'
+invalid:
+  - "new Intl.DateTimeFormat('vi').format(date);"
+  - "date.toLocaleDateString('vi');"

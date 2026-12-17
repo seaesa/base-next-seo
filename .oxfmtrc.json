@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "endOfLine": "lf",
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "all",
+  "sortPackageJson": false,
+  "sortImports": {
+    "internalPattern": ["@/"],
+    "customGroups": [
+      {
+        "groupName": "alias",
+        "elementNamePattern": ["@/**"]
+      }
+    ],
+    "groups": [
+      "side_effect",
+      "builtin",
+      "external",
+      ["alias", "subpath"],
+      "parent",
+      ["sibling", "index"],
+      "side_effect_style",
+      "unknown"
+    ],
+    "newlinesBetween": true
+  },
+  "ignorePatterns": [
+    "**/.next/**",
+    "**/coverage/**",
+    "test-results/**",
+    "playwright-report/**",
+    "next-env.d.ts",
+    "pnpm-lock.yaml"
+  ],
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles/globals.css"
+  }
+}

@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/* System fonts: no webfont request, no layout shift, good for Core Web Vitals. */
+/* The only colours: screens use these tokens (repo/no-raw-color), never the Tailwind palette. */
+@theme {
+  --color-background: light-dark(#fff, #0a0a0a);
+  --color-foreground: light-dark(#171717, #ededed);
+  --color-muted-foreground: light-dark(#525252, #a3a3a3);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+}
+
+/* Long-form CMS text (markdown). */
+@utility prose {
+  & h2 {
+    margin-block: 1.5em 0.5em;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  & p {
+    margin-block: 1em;
+    line-height: 1.75;
+  }
+
+  & a {
+    text-decoration: underline;
+  }
+}

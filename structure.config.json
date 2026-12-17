@@ -1,0 +1,117 @@
+{
+  "allow": [
+    {
+      "files": "src/app/{favicon.ico,manifest.ts,robots.ts,sitemap.ts}",
+      "why": "metadata files Next serves from the app root"
+    },
+    {
+      "files": "src/app/*/{layout,page,not-found}.tsx",
+      "why": "the localized root layout, home and 404"
+    },
+    {
+      "files": "src/app/*/**/page.tsx",
+      "why": "localized pages"
+    },
+    {
+      "files": "src/app/*/feed.xml/route.ts",
+      "why": "the RSS feed of a locale"
+    },
+    {
+      "files": "src/app/{api,og}/**/route.{ts,tsx}",
+      "why": "route handlers outside the locale tree (webhooks, draft mode, Open Graph images)"
+    },
+    {
+      "files": "src/components/*/*.tsx",
+      "why": "server components, one folder per area"
+    },
+    {
+      "files": "src/content/{content,content-source,schema}.ts",
+      "why": "the cached content API, the adapter contract and its schemas"
+    },
+    {
+      "files": "src/content/*/*.{ts,spec.ts}",
+      "why": "one folder per CMS adapter"
+    },
+    {
+      "files": "src/i18n/{locales,get-dictionary,current-locale}.ts",
+      "why": "locale list and server-side translation"
+    },
+    {
+      "files": "src/i18n/dictionaries/*.ts",
+      "why": "one dictionary per locale"
+    },
+    {
+      "files": "src/lib/*.ts",
+      "why": "small server helpers without a feature"
+    },
+    {
+      "files": "src/seo/*.{ts,tsx}",
+      "why": "metadata, hreflang and structured data builders"
+    },
+    {
+      "files": "src/proxy.ts",
+      "why": "locale routing (Next proxy)"
+    },
+    {
+      "files": "src/styles/globals.css",
+      "why": "Tailwind entry and design tokens"
+    },
+    {
+      "files": "src/**/*.spec.ts",
+      "why": "unit tests beside the code"
+    },
+    {
+      "files": "e2e/*.e2e-spec.ts",
+      "why": "browser tests against a production build"
+    },
+    {
+      "files": "public/{images/*.{png,webp,svg,jpg},*.{txt,xml}}",
+      "why": "static files served as is"
+    },
+    {
+      "files": "tools/{lint,agent,ast-grep}/**",
+      "why": "repo tooling"
+    },
+    {
+      "files": ".github/workflows/*.yml",
+      "why": "CI"
+    },
+    {
+      "files": "{package.json,pnpm-lock.yaml,pnpm-workspace.yaml,tsconfig.json,next.config.ts,next-env.d.ts,vitest.config.mts,vitest.server-only.ts,playwright.config.ts,commitlint.config.ts,sgconfig.yml,lefthook.yml,mise.toml,knip.json,cspell.json,structure.config.json,.oxlintrc.json,.oxfmtrc.json,.jscpd.json,.editorconfig,.gitignore,.npmrc,.env.example,AGENTS.md,CLAUDE.md,README.md}",
+      "why": "root config and docs"
+    },
+    {
+      "files": ".claude/settings.json",
+      "why": "agent hooks: lint each edited file, list new surface before stopping"
+    },
+    {
+      "files": "docs/*.md",
+      "why": "contracts and decisions that outlive one change"
+    }
+  ],
+  "groups": [
+    {
+      "files": "src/**/*.{ts,tsx}",
+      "min": 4,
+      "why": "files that share a first word belong in a folder named after it"
+    }
+  ],
+  "forbid": [
+    {
+      "files": "**/{utils,helpers,helper,misc,common}.{ts,tsx}",
+      "why": "name a file after what it does"
+    },
+    {
+      "files": "src/app/*/**/*.{ts,tsx}",
+      "except": ["src/app/*/**/{page,layout,not-found,route}.{ts,tsx}"],
+      "why": "the route tree holds only Next route files; code goes to components/, content/ or seo/"
+    }
+  ],
+  "pairs": [
+    {
+      "files": "src/**/*.spec.ts",
+      "sources": [".ts", ".tsx"],
+      "why": "a spec cannot outlive the code it tests"
+    }
+  ]
+}

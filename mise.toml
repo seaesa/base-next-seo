@@ -1,0 +1,5 @@
+# One source of truth for tool versions, locally and in CI (`mise install`).
+[tools]
+node = "26"
+gitleaks = "8.30.1"
+"github:suzuki-shunsuke/pinact" = "5.0.2" # pins GitHub Actions to commit SHAs (`pinact run`)

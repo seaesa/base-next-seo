@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/jscpd.json",
+  "pattern": "src/**/*.{ts,tsx}",
+  "ignore": [
+    "**/node_modules/**",
+    "**/*.spec.{ts,tsx}",
+    "src/i18n/dictionaries/**",
+    "src/content/mock/**"
+  ],
+  "reporters": ["console"],
+  "gitignore": true,
+  "threshold": 1.5
+}

@@ -1,0 +1,149 @@
+# Structural rules for this app. Each rule has valid/invalid cases in ../tests/repo-test.yml.
+id: schema-no-z-any
+language: tsx
+severity: error
+message: z.any() accepts everything and types it as any. Describe the shape, or use z.unknown() and narrow it.
+files:
+  - '**/*.ts'
+  - '**/*.tsx'
+ignores:
+  - '**/*.{spec,test}.{ts,tsx}'
+rule:
+  pattern: z.any()
+---
+id: test-no-sleep
+language: tsx
+severity: error
+message: Do not wait for time in tests. Use fake timers, or await the condition (expect.poll, a locator, a resolved promise).
+files:
+  - '**/*.{spec,test,e2e-spec}.ts'
+rule:
+  pattern: setTimeout($R, $$$)
+  inside:
+    stopBy: end
+    any:
+      - pattern: new Promise(($R) => $$$)
+      - pattern: new Promise<$T>(($R) => $$$)
+---
+id: route-no-use-client
+language: tsx
+severity: error
+message: Route files stay Server Components. Put the interactive part in a client component under src/components/ and render it here.
+note: "'use client' on a page or layout sends the whole subtree as client JavaScript and drops server rendering and metadata: bad for crawlers and Core Web Vitals."
+files:
+  - src/app/**/page.tsx
+  - src/app/**/layout.tsx
+  - src/app/**/template.tsx
+rule:
+  kind: string
+  regex: ^['"]use client['"]$
+  inside:
+    kind: expression_statement
+    inside:
+      kind: program
+---
+id: page-exports-metadata
+language: tsx
+severity: error
+message: Every page exports `generateMetadata` (or `metadata`) built with buildMetadata from @/seo/build-metadata.
+note: A page without its own metadata inherits the layout's title and canonical, so search engines see duplicates.
+files:
+  - src/app/**/page.tsx
+rule:
+  kind: program
+  not:
+    has:
+      kind: export_statement
+      regex: (function generateMetadata|const generateMetadata|const metadata)\b
+---
+id: href-from-paths
+language: tsx
+severity: error
+message: Internal links and redirects take their path from `paths` in src/lib/paths.ts, not a string. Add the route there.
+note: paths adds the locale prefix (none for the default locale); a hand-written path skips it and breaks hreflang.
+files:
+  - src/**/*.ts
+  - src/**/*.tsx
+ignores:
+  - src/lib/paths.ts
+  - src/proxy.ts
+rule:
+  any:
+    - kind: string
+      regex: ^['"]/[a-z]?[^.'"]*['"]$
+      inside:
+        any:
+          - kind: jsx_attribute
+            regex: ^href=
+          - kind: arguments
+            inside:
+              kind: call_expression
+              regex: ^(redirect|permanentRedirect|router\.(push|replace))\(
+    - kind: template_string
+      regex: ^`/
+      inside:
+        stopBy: end
+        any:
+          - kind: jsx_attribute
+            regex: ^href=
+          - kind: arguments
+            inside:
+              kind: call_expression
+              regex: ^(redirect|permanentRedirect|router\.(push|replace))\(
+---
+id: revalidate-tag-with-profile
+language: tsx
+severity: error
+message: Pass a cache-life profile, `revalidateTag(tag, 'max')`; the one-argument form is deprecated.
+files:
+  - src/**/*.ts
+rule:
+  pattern: revalidateTag($TAG)
+---
+id: image-fill-has-sizes
+language: tsx
+severity: error
+message: An <Image fill> needs `sizes`, or the browser downloads the largest image (LCP).
+files:
+  - src/**/*.tsx
+rule:
+  kind: jsx_self_closing_element
+  all:
+    - has: { kind: identifier, regex: ^Image$ }
+    - has: { kind: jsx_attribute, regex: ^fill$ }
+    - not:
+        has: { kind: jsx_attribute, regex: ^sizes= }
+---
+id: no-await-in-optional-call
+language: tsx
+severity: error
+message: An optional call skips its arguments when the callee is missing, so this await never runs. Await into a const first, then call.
+files:
+  - '**/*.ts'
+  - '**/*.tsx'
+rule:
+  pattern: $FN?.($$$ARGS)
+  has:
+    field: arguments
+    has: { kind: await_expression, stopBy: end }
+---
+id: format-through-helpers
+language: tsx
+severity: error
+message: Format dates and numbers through src/lib/format-date.ts (one time zone, the page's locale), not Intl or toLocale*.
+files:
+  - src/**/*.ts
+  - src/**/*.tsx
+ignores:
+  - src/lib/format-*.ts
+  - '**/*.spec.ts'
+constraints:
+  FORMAT: { regex: 'Format$' }
+rule:
+  any:
+    - pattern: new Intl.$FORMAT($$$)
+    - kind: call_expression
+      has:
+        field: function
+        kind: member_expression
+        has: { field: property, regex: '^toLocale(String|DateString|TimeString)$' }
