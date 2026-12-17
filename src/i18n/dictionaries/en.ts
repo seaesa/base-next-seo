@@ -1,4 +1,4 @@
-import type { Dictionary } from '../get-dictionary';
+import type { Dictionary } from './vi';
 
 export const en: Dictionary = {
   site: { skipToContent: 'Skip to content' },

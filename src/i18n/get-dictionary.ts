@@ -1,11 +1,10 @@
 import 'server-only';
 
 import { en } from './dictionaries/en';
-import { vi } from './dictionaries/vi';
+import { type Dictionary, vi } from './dictionaries/vi';
 import type { Locale } from './locales';
 
 /** `vi` is the source: every other locale must match its shape (checked by the type). */
-export type Dictionary = typeof vi;
 
 const DICTIONARIES: Record<Locale, Dictionary> = { vi, en };
 

@@ -21,3 +21,6 @@ export const vi = {
     back: 'Về trang chủ',
   },
 };
+
+/** The shape every locale must match (`vi` is the source). */
+export type Dictionary = typeof vi;

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import type { Dictionary } from '@/i18n/get-dictionary';
+import type { Dictionary } from '@/i18n/dictionaries/vi';
 
 /** Crawlable previous/next links (plain hrefs, no JS), which is how Google walks paged lists. */
 export function Pagination({
