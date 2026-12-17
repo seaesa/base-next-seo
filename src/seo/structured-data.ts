@@ -5,6 +5,7 @@ import type {
   BreadcrumbList,
   Organization,
   Person,
+  ProfilePage,
   WebSite,
   WithContext,
 } from 'schema-dts';
@@ -34,11 +35,22 @@ export const organizationLd = (site: Site, locale: Locale): WithContext<Organiza
   sameAs: site.sameAs,
 });
 
-const personOf = (author: Author, locale: Locale): Person => ({
+const personOf = (author: Author, locale: Locale): Exclude<Person, string> => ({
   '@type': 'Person',
   name: author.name,
   url: absoluteUrl(paths.author(locale, author.slug)),
   sameAs: author.sameAs,
+});
+
+/** An author page: Google reads the person behind the articles from `mainEntity`. */
+export const profileLd = (author: Author): WithContext<ProfilePage> => ({
+  '@context': SCHEMA_ORG,
+  '@type': 'ProfilePage',
+  mainEntity: {
+    ...personOf(author, author.locale),
+    ...(author.bio ? { description: author.bio } : {}),
+    ...(author.avatar ? { image: absoluteUrl(author.avatar.url) } : {}),
+  },
 });
 
 export const articleLd = (post: Post, author: Author, site: Site): WithContext<Article> => ({

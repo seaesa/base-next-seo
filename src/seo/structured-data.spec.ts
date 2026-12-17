@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { mockSource } from '@/content/mock/mock-source';
 
-import { articleLd, breadcrumbLd, organizationLd, websiteLd } from './structured-data';
+import { articleLd, breadcrumbLd, organizationLd, profileLd, websiteLd } from './structured-data';
 
 describe('structured data', () => {
   it('describes a post as a BlogPosting with absolute URLs Google can fetch', async () => {
@@ -25,6 +25,19 @@ describe('structured data', () => {
     expect(organizationLd(site, 'vi')).toMatchObject({
       '@type': 'Organization',
       url: 'https://example.com',
+    });
+  });
+
+  it('describes an author page as a ProfilePage about the person', async () => {
+    const author = await mockSource.author('vi', 'nguyen-an', false);
+    if (!author) throw new Error('fixture missing');
+    expect(profileLd(author)).toMatchObject({
+      '@type': 'ProfilePage',
+      mainEntity: {
+        '@type': 'Person',
+        name: author.name,
+        url: 'https://example.com/author/nguyen-an',
+      },
     });
   });
 

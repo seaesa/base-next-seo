@@ -11,9 +11,13 @@ export const vi = {
     published: 'Đăng ngày',
     updated: 'Cập nhật',
     empty: 'Chưa có bài viết.',
-    pageTitle: 'Bài viết — trang {page}',
   },
-  pagination: { label: 'Phân trang', previous: 'Trang trước', next: 'Trang sau' },
+  pagination: {
+    label: 'Phân trang',
+    previous: 'Trang trước',
+    next: 'Trang sau',
+    pageTitle: '{title} — trang {page}',
+  },
   breadcrumb: { label: 'Đường dẫn' },
   notFound: {
     title: 'Không tìm thấy trang',

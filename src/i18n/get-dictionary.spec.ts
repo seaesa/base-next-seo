@@ -5,7 +5,9 @@ import { isLocale } from './locales';
 
 describe('dictionaries', () => {
   it('fills placeholders and leaves unknown ones visible', () => {
-    expect(fill(getDictionary('en').blog.pageTitle, { page: 2 })).toBe('Articles — page 2');
+    expect(fill(getDictionary('en').pagination.pageTitle, { title: 'Articles', page: 2 })).toBe(
+      'Articles — page 2',
+    );
     expect(fill('{a} {b}', { a: 1 })).toBe('1 {b}');
   });
 

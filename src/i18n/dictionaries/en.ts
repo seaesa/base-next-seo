@@ -13,9 +13,13 @@ export const en: Dictionary = {
     published: 'Published',
     updated: 'Updated',
     empty: 'No articles yet.',
-    pageTitle: 'Articles — page {page}',
   },
-  pagination: { label: 'Pagination', previous: 'Previous page', next: 'Next page' },
+  pagination: {
+    label: 'Pagination',
+    previous: 'Previous page',
+    next: 'Next page',
+    pageTitle: '{title} — page {page}',
+  },
   breadcrumb: { label: 'Breadcrumb' },
   notFound: {
     title: 'Page not found',

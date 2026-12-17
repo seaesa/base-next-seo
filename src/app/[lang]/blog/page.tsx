@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import { BlogList } from '@/components/blog/blog-list';
+import { PostList } from '@/components/blog/post-list';
 import { getSite } from '@/content/content';
 import { currentLocale } from '@/i18n/current-locale';
 import { getDictionary } from '@/i18n/get-dictionary';
@@ -22,5 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
-  return <BlogList locale={await currentLocale()} page={1} />;
+  const locale = await currentLocale();
+  return (
+    <PostList
+      locale={locale}
+      page={1}
+      heading={getDictionary(locale).blog.title}
+      query={{}}
+      hrefOf={(page) => paths.blog(locale, page)}
+      languages={everyLanguage((other) => paths.blog(other))}
+    />
+  );
 }
